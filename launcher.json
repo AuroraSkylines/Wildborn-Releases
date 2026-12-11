@@ -1,0 +1,57 @@
+{
+  "format": 1,
+  "game": {
+    "version": "0.8.1",
+    "files": [
+      {
+        "path": "game/Wildborn.exe",
+        "size": 105484288,
+        "sha256": "e16e73840be0c5efd61040241424844bfde840058f30c742feff3107860800b6",
+        "url": "https://raw.githubusercontent.com/AuroraSkylines/Wildborn-Releases/main/game/0.8.1/Wildborn.exe.gz",
+        "packed_size": 37737675,
+        "packed_sha256": "d2b966fc4593d8b8894c29e3e473666abf6e207564f55d6d5116f60380e8efd8"
+      },
+      {
+        "path": "game/Wildborn.pck",
+        "size": 40687924,
+        "sha256": "97207b2accca0190d86153f8242ebabf05d366f2ea820bd5fe98e67063109148",
+        "url": "https://raw.githubusercontent.com/AuroraSkylines/Wildborn-Releases/main/game/0.8.1/Wildborn.pck.gz",
+        "packed_size": 38121118,
+        "packed_sha256": "45633c0ebc38d699fe6a46a6a555fe3149472036d61a97f79e79fd57f930181e"
+      },
+      {
+        "path": "game/libgodotsteam.windows.template_release.x86_64.dll",
+        "size": 3982336,
+        "sha256": "799e1917061854661ab53c8ef6d297366193ed495088b34f5e32a280fa4ef744",
+        "url": "https://raw.githubusercontent.com/AuroraSkylines/Wildborn-Releases/main/game/0.8.1/libgodotsteam.windows.template_release.x86_64.dll.gz",
+        "packed_size": 1253932,
+        "packed_sha256": "e7cef353d33837c1c87409e2ea1dae21ad94fc0153ff7060c31ba842f6138e07"
+      },
+      {
+        "path": "game/steam_api64.dll",
+        "size": 319128,
+        "sha256": "8de54d32508e216c9135b8bf025749243d44e404c1c22a8e5fe35acecabe7a9c",
+        "url": "https://raw.githubusercontent.com/AuroraSkylines/Wildborn-Releases/main/game/0.8.1/steam_api64.dll.gz",
+        "packed_size": 147156,
+        "packed_sha256": "fe9032a856176546534252b83c5ca1172d4ac27dd45a599fa19bcfd3738545e0"
+      },
+      {
+        "path": "game/steam_appid.txt",
+        "size": 4,
+        "sha256": "66c342932aa7c18f7bf1fa212aa011069fc2e50e0c7e9e4c73fcaa6851854c47",
+        "url": "https://raw.githubusercontent.com/AuroraSkylines/Wildborn-Releases/main/game/0.8.1/steam_appid.txt.gz",
+        "packed_size": 24,
+        "packed_sha256": "ab3381593d58b786f48ff52f9f1d88b46ef59b65754f4003a8f437b346bbb503"
+      },
+      {
+        "path": "game/build_info.json",
+        "size": 102,
+        "sha256": "9ad23f380df55b5faf628e4a65a2ea0ba576b9d11bae9a6d55fda91698452038",
+        "url": "https://raw.githubusercontent.com/AuroraSkylines/Wildborn-Releases/main/game/0.8.1/build_info.json.gz",
+        "packed_size": 92,
+        "packed_sha256": "9d4cfcef0850e2c15f07aac124b3e41b85226ed74eaac782f1015fee19a8176a"
+      }
+    ]
+  },
+  "patch_notes_url": "https://raw.githubusercontent.com/AuroraSkylines/Wildborn-Releases/main/patch_notes.json"
+}

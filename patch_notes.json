@@ -1,0 +1,273 @@
+{
+  "entries": [
+    {
+      "version": "0.8.1",
+      "date": "2026-12-11",
+      "title": "Wildborn 0.8.1",
+      "changes": [
+        "Wildborn now installs and updates through the Aurora Launcher: install, update, repair and uninstall from one place; your saves in %APPDATA%\\Wildborn are kept.",
+        "Steam co-op (lobbies, friend invites) works the same as before: Steam has to be running."
+      ],
+      "title_de": "Wildborn 0.8.1",
+      "changes_de": [
+        "Wildborn wird jetzt über den Aurora Launcher installiert und aktualisiert: Installieren, Updaten, Reparieren und Deinstallieren an einem Ort; deine Spielstände in %APPDATA%\\Wildborn bleiben erhalten.",
+        "Steam-Koop (Lobbys, Freunde einladen) funktioniert wie bisher: Steam muss laufen."
+      ]
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-10-21",
+      "title": "Wildborn 0.8.0",
+      "changes": [
+        "Ultimate Master Rebuild: Comprehensive gameplay, harvesting, world generation, caves, audio, animation, and UI overhaul.",
+        "Physical In-World Item Drops & Magnet Pickup: Resources pop out physically upon harvesting with arc scatter, ground shadows, floating bob, and smooth player-proximity magnet glide with chime audio cues.",
+        "Tree Felling Physics & Visual Break Polish: Felled trees physically tilt 85 degrees away from the chop direction and collapse with leaf burst particles, leaving a clean stump behind.",
+        "Strict Harvesting & Tool Rules: Dedicated tool requirements (axes for trees/wood, pickaxes for stone/ores). Improper tools trigger clear feedback toasts and sound cues. Hand gathering is reserved for small starter flora and loose pebbles.",
+        "Grand World Generation Scale (240x240): Expanded home island size from 160x160 to 240x240 tiles (more than double the surface area) featuring organic Simplex forest groves with sunlit clearings and balanced ore distributions.",
+        "Subterranean Cavern Labyrinth: 4 distinct chambers (Entrance Hall, Mineral Chamber, Bioluminescent Fungal Grotto, Ancient Vault) with flood-fill verified reachability and rich coal, iron, and gold distribution.",
+        "Customizable Camera Zoom: Added Camera Zoom selector under Settings > Graphics (Far 0.75x, Standard 1.0x, Cozy 1.25x, Close 1.5x, Macro 2.0x) with dynamic pixel-perfect scaling and persistent storage in settings.json.",
+        "Audio System Stability & Music Integration: Reconnected seamless background theme `wildborn.wav` across menus and gameplay with dedicated volume bus controls and persistent mute toggling.",
+        "Complete Documentation Suite: Added `WILDBORN_REWORK_REPORT.md`, `GAMEPLAY_BALANCING.md`, `WORLD_GENERATION.md`, `HARVESTING_AND_ITEMS.md`, `AUDIO_DESIGN.md`, and `ANIMATION_GUIDELINES.md`.",
+        "Comprehensive Verification: All 355,597 unit checks, 42/42 gameplay smoke tests, and audio engine tests fully passing with 0 failures."
+      ],
+      "title_de": "Wildborn 0.8.0",
+      "changes_de": [
+        "Großes Update: Gegenstände fallen sichtbar zu Boden und fliegen zum Spieler, Bäume kippen beim Fällen, strengere Werkzeugregeln, Welt 240×240 mit Waldlichtungen, Höhlenlabyrinth mit vier Kammern, wählbarer Kamera-Zoom und stabilere Musik/Sounds."
+      ]
+    },
+    {
+      "version": "0.7.3",
+      "date": "2026-10-21",
+      "title": "Wildborn 0.7.3",
+      "changes": [
+        "Premium Launcher Visual & Audio Overhaul: Complete transformation of the native Windows game launcher (`launcher/cmd/wildborn-launcher`) into a rich, atmospheric, animated desktop client reflecting Wildborn's 2D cozy survival aesthetic.",
+        "Double-Buffered Native GDI Architecture: 100% flicker-free offscreen rendering at smooth 60 FPS with automatic CPU throttling/pausing when minimized (`SC_MINIMIZE`) or inactive (`WA_INACTIVE`) for zero background overhead. Full DPI scaling for sharp rendering across 1080p, 1440p, and 4K displays.",
+        "Living Nature Particle System & Parallax: 35 glowing amber and emerald fireflies with sinusoidal pulsing glow, 20 drifting falling leaves with gentle sway, and responsive mouse parallax depth across 3 layers of mountain and forest silhouettes.",
+        "Procedural In-Memory Audio Synthesis: 44.1 kHz 16-bit mono acoustic wooden click (35ms) and soft hover tick (18ms) synthesized in memory and played via Win32 `winmm.dll::PlaySoundW` with zero disk file dependencies.",
+        "Re-architected Interface Layout (920x580 px): - Carved gold \"WILDBORN\" title and cozy subtitle plaque. - Top quick navigation pills: Steam, Discord, Game Folder, Update Check, Settings. - Left Hero Card: Island emblem, cozy quote, feature tags, installed version, launcher version, and dynamic status badges (Ready to Play, Update Available, Download Required). - Right News & Patch Notes Board: Weathered walnut board with bronze trim, version headers, diamond bullets, and mouse-wheel scrolling (`WM_MOUSEWHEEL`). - Footer Command Plaque: Carved emerald progress bar with download speed (`MB/s`) and ETA calculations, paired with an embossed Hero Action Button (Play / Update / Install). - Modal Settings Overlay: Centered wood-framed dialog with persistent preferences for Auto-Check, Beta Channel, Particle Animations, Mouse Parallax, and Audio SFX.",
+        "Zero-Bloat Distribution: Self-contained native binary (`WildbornLauncher.exe`, ~4MB) preserving the existing Ed25519-signed update, download, SHA-256 verification, and game launching engine."
+      ]
+    },
+    {
+      "version": "0.7.2",
+      "date": "2026-10-21",
+      "title": "Wildborn 0.7.2",
+      "changes": [
+        "Fix ESC Pause Menu & Paused Tween Processing: Resolved the issue where pressing ESC during gameplay froze the screen without opening the pause menu. In Godot 4, tweens created via `SceneTree.create_tween()` default to `TWEEN_PAUSE_STOP`, causing `UiTheme.pop_in()` to stall at `modulate.a = 0.0` when `get_tree().paused = true` was set. All UI tweens in `UiTheme` and `UiAnim` are now node-bound and explicitly set to `Tween.TWEEN_PAUSE_PROCESS` so animations continue smoothly while the game is paused.",
+        "Centralized Modal Window State Management: Implemented a robust, mutually exclusive window management architecture in `game.gd`. Opening any gameplay screen (Inventory, Build Menu, World Map, Storage Chest, Island Voyage Chart, Pause Menu) cleanly closes any conflicting modal windows.",
+        "Prioritized Escape & Cancel Pipeline: ESC and gamepad cancel button (B) now strictly close the topmost active dialog first: 1. Sub-dialogs (SettingsDialog inside PauseMenu) close first, returning to the parent pause view. 2. Active gameplay modals (World Map, Voyage Chart, Inventory, Build Menu, Chest) close cleanly, immediately restoring player controls. 3. When all gameplay windows are closed, pressing ESC reliably opens the Pause Menu. 4. Pressing ESC inside the Pause Menu reliably resumes the game.",
+        "Gamepad Navigation & Settings Parity: Enabled closing the unified Settings Dialog using the Gamepad Start button in addition to (B) / ESC. Re-enabled explicit `const SettingsDialog = preload(...)` in `pause_menu.gd` to guarantee compile resolution across headless environments.",
+        "Comprehensive Test Verification: Expanded `tests/gameplay_test.gd` to 42 checks covering keyboard ESC pause, pause panel visibility (`modulate.a == 1.0` while paused), second ESC resume, and modal cancellation flow, with all 355,597 unit checks passing (0 failures)."
+      ]
+    },
+    {
+      "version": "0.7.1",
+      "date": "2026-10-21",
+      "title": "Wildborn 0.7.1",
+      "changes": [
+        "Complete Gameplay Music Repair (wildborn.wav): Resolved the critical engine issue where music stopped after 1 frame due to loop_end initialization in AudioStreamWAV. Implemented automated dynamic loop length calculation (_ensure_wav_loop) providing seamless, uninterrupted background music across menus, transitions, and extended gameplay sessions.",
+        "5-Bus Audio Architecture & Mixing: Introduced a dedicated UI audio bus in default_bus_layout.tres alongside Master, Music, SFX, and Ambient. Each bus now features independent slider controls and smooth linear_to_db attenuation in Settings.",
+        "Acoustic Sound Quality Upgrade: Completely redesigned and re-synthesized all 26 core SFX using physical acoustic modeling, IIR biquad bandpass filtering, and analog soft-clip saturation. Replaced artificial high-frequency sine chimes and raw noise on rocks, trees, gold, and cave drops with natural granite impacts, wood fractures, warm bullion chimes, and realistic cavern water droplets.",
+        "Voice Pooling & Lifecycle Integrity: Implemented a dedicated 4-voice UI player pool and refined 12-voice SFX pool with micro-interval throttling and subtle, realistic pitch variation (±2.5% to ±3.5% for SFX, ±1% for UI).",
+        "Unified Audio Settings Persistence: Synchronized audio preferences between settings.json and audio_settings.json, guaranteeing immediate response and permanent save persistence across game restarts."
+      ]
+    },
+    {
+      "version": "0.7.0",
+      "date": "2026-10-21",
+      "title": "Wildborn 0.7.0",
+      "changes": [
+        "Project Aurora UI/UX Overhaul: Complete visual and functional transformation of all game interfaces into a signature 2D pixel-art aesthetic featuring weathered iron, walnut card insets, cream parchment typography, and glowing amber highlights.",
+        "Razor-Sharp Pixel-Art Fidelity: Disabled anti-aliasing on all dynamic StyleBoxFlat panels, eliminating blurred subpixel edges for crisp, authentic retro rendering.",
+        "Living Main Menu: Implemented a dynamic world backdrop with gentle camera drift, sunrise modulation, ambient spore particle effects, weathered brand plaque, live 32x32 character sprite preview carousel, and Continue Journey status card with world metadata.",
+        "Polished In-Game HUD: Weathered iron and wood player status plaque with animated fill bars for Health, Hunger, Thirst, and Stamina. Embedded hotbar tray frame with slot hotkey badges (1-8), held item banner, tactile action prompts, animated slide-and-fade pickup toasts, and celestial clock pill.",
+        "Enhanced Crafting & Inventory: Multi-column iron-framed layout with pop-in entrance animation. Workstations (Workbench, Furnace, Forge, Juice Press, Campfire) display exclusive recipes with output icons. Detailed recipe inspection card with material requirement checklist, construction status, and tactile hammer-strike craft feedback.",
+        "Blueprint Building Hammer Menu: Category tabs for Workstations, Walls, Doors, Furniture, and Roofs with direct inventory requirement checking.",
+        "Dual-Trunk Storage Chests: Container interface with distinct wooden and iron filigree for chest and player inventories.",
+        "Tactile UI Tweens & Audio Feedback: Integrated smooth bounce, punch, and pop tweens (UiAnim) backed by soft wooden UI hover (SoundManager.play_ui_hover) and confirm (SoundManager.play_ui_confirm) audio cues.",
+        "Full Controller & Keyboard Parity: Seamless D-pad and analog stick navigation across all dialogs, settings tabs, and blueprint menus with dynamic prompt switching.",
+        "Comprehensive Visual QA: 10 target screens verified via hardware-accelerated screenshot capture, passing 355,592 unit checks and 33/33 gamepad checks with 0 failures."
+      ]
+    },
+    {
+      "version": "0.6.1",
+      "date": "2026-10-21",
+      "title": "Wildborn 0.6.1",
+      "changes": [
+        "Fix Cave Transition & Subterranean Visibility: Resolved critical issue where entering caves left player and camera outside the 40x40 map bounds in an empty grey void. Player node is now cleanly teleported to cave spawn with synchronized camera limits (640x640 px), instant chunk streaming, refreshed subterranean boundary collisions, and smooth HUD fade transition. Full save/load persistence within caverns verified."
+      ]
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.6.0",
+      "changes": [
+        "Two-Player Wooden Boat: Craft a sturdy pine clinker rowboat (`wooden_boat`) at the Workbench using wood, wolf pelt, and copper bars. Place along coastal water shores with real-time green/red ghost preview.",
+        "Dual-Seat Nautical Traversal: Exactly two players can embark simultaneously (Seat 0 Driver steers, Seat 1 Passenger rides along). Visible seating and animation for both players; 3rd players rejected when full (2/2).",
+        "Safe Disembarkation & Vehicle Safety: Interacting near shore automatically locates the nearest walkable land tile to disembark safely, preventing players from being stranded in deep open water. Empty boats can be picked up back into inventory using the Building Hammer.",
+        "Procedural Island Archipelago: Venture across the coastal ocean to discover four distinct, reproducible procedural islands derived from the world seed: - Pine Atoll: Dense evergreen pine groves, abundant berry bays, and wild rabbits. - Coral Caye: Pristine sun-drenched sandbars, limestone reefs, and washed-up sea chests. - Ancient Isle: Rugged rocky crags, rich veins of copper, iron, gold ore, and ancient forgotten vaults. - Misty Shallows: Low-lying morning sea mist marshes, wild herbs, and glowing cavern mushrooms.",
+        "Seamless Nautical Voyage UI: Navigate using the interactive Archipelago Sea Chart dialog (`island_voyage_dialog.gd`) with full Gamepad support, destination descriptions, and mutual group voyage transitions.",
+        "World Archipelago Persistence: All changes made on visited islands (mined rocks, felled trees, placed chests and structures) persist across voyages and save/load cycles in `world.json`.",
+        "Nautical Audio Suite: Authentic maritime sound effects including oar paddle strokes (`boat_paddle.wav`), boat boarding creaks (`boat_embark.wav`), and deep ocean voyage surges (`boat_travel.wav`).",
+        "Comprehensive Test Coverage: 355,575 unit checks passing with 0 failures, including dedicated `island_suite.gd` and 33/33 Gamepad end-to-end checks."
+      ]
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.5.0",
+      "changes": [
+        "Station-Exclusive Crafting & Workstation Fix: Each crafting station (Workbench, Furnace, Forge, Campfire, Juice Press, Hand Crafting) shows EXCLUSIVELY recipes valid for that workstation. Tools (Stone Axe, Stone Pickaxe, Copper Axe, Copper Pickaxe at Workbench; Iron Axe, Steel Axe, Iron Pickaxe, Steel Pickaxe at Forge) appear reliably at the very top of their station menus.",
+        "Recipe Preview Card & Ingredients Tracker: Dynamic material breakdown displaying item icon, required count, and held count with color-coded feedback (green for fulfilled, soft red for missing). Dedicated Craft button is active only when requirements and inventory space are met. Placed workstations now feature a dedicated Dismantle Station button.",
+        "Unified Settings Window: Consolidated all dispersed settings into a single, cohesive 5-tab dialog (Gameplay, Controls, Audio, Graphics, Accessibility). Supports full Gamepad navigation (LB/RB bumper tab switching, D-pad navigation, A to confirm, B to close), slider deadzone tuning, and persistent settings storage.",
+        "Cozy Pixel-Art HUD Redesign: Warm wooden frame card for Player Stats (HP, Hunger, Thirst, Stamina) with smooth animated fill tweens, wooden tray cradle framing the hotbar, clean Day/Night clock card, pill-bordered action prompts, and animated slide/fade pickup toasts.",
+        "Cozy Audio Overhaul (ASMR Vibes): Replaced harsh, shrill sounds with warm, organic ASMR wooden marimba / soft bubble plops for resource pickups and harvesting (`pickup_1/2/3.wav`), gentle carpenter mallet taps for crafting (`craft_hammer.wav`), and soft organic wood clicks for UI actions (`ui_click.wav`, `ui_open.wav`, `ui_close.wav`).",
+        "Gentle Gathering & Harvest Animation: Replaced jarring whole-body displacement jerks on harvesting with subtle organic character squash & stretch and soft tactile bounces without freezing player walking controls.",
+        "Full Controller & Keyboard Verification: 100% of game systems navigable via Gamepad with visible focus indicators, consistent cancel/back behavior, and dynamic button hints."
+      ]
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.4.0",
+      "changes": [
+        "Subterranean Caverns & Deep Mining Dungeons: Delve into mysterious underground labyrinths via natural Cave Entrances (`cave_entrance`) in rocky terrain or build your own home base Mine Shaft (`mine_shaft`) using the Building Hammer (12 wood, 8 stone, 2 iron bars).",
+        "Deep Cavern Atmosphere & Ambient Darkness: Pitch-black subterranean caverns requiring torches or lanterns to navigate, accompanied by echoing cave water drips (`cave_drip.wav`) and beams of surface sunlight descending through rope ladders (`cave_exit`).",
+        "Gold Veins & Refined Bullion: Mine sparkling Gold Ore Deposits (`ore_gold`) in deep caverns with pickaxes to acquire raw Gold Ore (`gold_ore`) with a sparkling bell chime (`gold_ping.wav`). Smelt raw ore into gleaming Gold Bars (`gold_bar`) at the Furnace using coal.",
+        "Bioluminescent Flora & Alchemical Elixir: Harvest glowing cyan mushroom clusters (`glowing_mushroom`) casting soft blue light in subterranean grottos. Brew the revitalizing Cave Elixir (`cave_elixir`) at the Campfire to completely restore stamina and recover 40 HP.",
+        "Ancient Vault Chest & Treasures: Discover forgotten Ancient Vault Chests (`ancient_chest`) deep within cavern ruins containing bounties of gold bars, gold ore, and rare Golden Koi.",
+        "Masterwork Golden Gear: Forge the exquisite Amulet of Vitality (`gold_amulet`) at the Forge (+50 HP and +50 Stamina boost), and craft the heavy brass Miner's Lantern (`miner_lantern`) casting an expansive, steady 160px warm golden illumination aura.",
+        "Cabin Architecture Additions: Build Wood Windows (`wood_window`) and Wood Roof Shingle Segments (`wood_roof`) using the Building Hammer to create cozy, authentic finished cabins.",
+        "Full Persistence & Multiplayer Dimension Sync: Complete save/load serialization for cave changes and containers in `world.json`, with host-authoritative dimension transitions and multiplayer visibility replication."
+      ]
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.3.0",
+      "changes": [
+        "Relaxing Fishing & Marine Life: Craft the wooden Fishing Rod (`fishing_rod`) at the Workbench and cast your line into lakes or the sea to catch fresh river fish (`raw_fish`) or the rare, legendary Golden Koi (`golden_fish`).",
+        "Campfire Culinary Expansion: Savor new cozy recipes including Crispy Cooked Fish (`cooked_fish`: +45 Hunger, +20 HP, +30 Stamina) and Hearty Fish Stew (`fish_stew`: +65 Hunger, +35 Thirst, +35 HP, +50 Stamina).",
+        "Leather Backpack Upgrade: Craft the expanded Leather Backpack (`leather_backpack`) at the Workbench to permanently expand player inventory capacity from 32 to 40 slots.",
+        "Full Persistence & Multiplayer Support: Seamless synchronization and save/load persistence for fishing catches, backpack capacity, tamed dog companions, and cozy sleeping respawns."
+      ]
+    },
+    {
+      "version": "0.2.9",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.2.9",
+      "changes": [
+        "Cozy Bed & Sleeping: Construct a Cozy Wooden Bed (`bed`) with timber and warm wolf pelts using the Building Hammer. Resting sets your personal respawn point; sleeping at night smoothly fast-forwards to sunrise (06:00 AM) with cozy screen fade, morning birdsong, and full HP/stamina recovery.",
+        "Wolf Taming & Pet Dog Companion: Wild dire wolves can now be tamed by feeding them meat (`raw_meat` or `cooked_meat`). Tamed wolves become loyal canine companions wearing a red collar, following you, defending against night predators, and responding to \"Stay\" / \"Follow\" commands.",
+        "Irrigation & Copper Watering Can: Craft the Copper Watering Can (`watering_can_empty`) at the Workbench and fill it at any water source. Irrigating garden beds and crops accelerates growth by 2.5x (stacking with garden beds for a massive 5x total growth speed).",
+        "Morning Birdsong & Pet Audio: Added soothing morning birdsong (`birds.wav`), cheerful dog barks (`dog_bark.wav`), and refreshing water splash effects (`water_splash.wav`)."
+      ]
+    },
+    {
+      "version": "0.2.8",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.2.8",
+      "changes": [
+        "Cozy Harvest Overhaul: Completely reworked resource gathering audio, animations, and visual reactions to deliver soothing, satisfying, cozy vibes (inspired by Stardew Valley and Animal Crossing).",
+        "Melodic ASMR Audio: Replaced harsh, abrasive impact noises with warm, organic wooden \"tok\" tones for woodchopping (`hit_1/2/3.wav`), sweet pentatonic river stone chimes for mining (`rock_hit_1/2/3.wav`), delicate canopy leaf rustles for tree felling (`tree_fall.wav`), and soft ASMR pebble crackles for rock breaking (`rock_break.wav`).",
+        "Fluid Tool Swings: Swapped aggressive hitstop freezes and anime blade slashes for smooth, rhythmic tool arcs that feel relaxing and effortless during prolonged gathering sessions.",
+        "Calm Screen & Gentle Reactions: Eliminated violent screen shaking on standard hits and blinding white flash effects. Trees now sway gently with natural elasticity, and rocks react with subtle, tactile squashes and soft warm highlights."
+      ]
+    },
+    {
+      "version": "0.2.7",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.2.7",
+      "changes": [
+        "Night Predators & Hunting Combat: Dire wolves (`wolf`) prowl forests and nocturnal darkness with intelligent pack stalking, melee bite attacks, and tactile multi-hit health bars.",
+        "Fire & Light Deterrence: Campfires, Standing Torches, and handheld burning torches emit warmth and light that terrify wolves, causing them to flee and preserving bases and campsites as true safe havens.",
+        "Handheld & Standing Torches: Handheld Torch (`torch`) illuminates dark nights with warm dynamic light (120px radius) and flickering flame VFX. Standing Torch (`standing_torch`) built with the Building Hammer creates perimeter defensive light grids.",
+        "Hunting Spears & Thrust Combat: Tiered hunting spears (Stone, Copper, Iron) crafted at the Workbench/Forge with extended reach bonus (+18px), high piercing damage, and distinct thrust combat animations.",
+        "Leather Armor & Gear: Craftable Leather Tunic (`leather_tunic`) absorbing 30% of incoming damage, and Leather Boots (`leather_boots`) providing +15% movement speed and -25% sprint stamina drain.",
+        "Atmospheric Audio & Combat Feedback: Spine-chilling distant wolf howls at nightfall (`wolf_howl.wav`), menacing guttural growls (`wolf_growl.wav`), ferocious snapping bites (`wolf_bite.wav`), visceral red player hurt flashes, and aerodynamic spear thrust swooshes."
+      ]
+    },
+    {
+      "version": "0.2.6",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.2.6",
+      "changes": [
+        "Day/Night Cycle & Clock: Dynamic 8-minute day/night cycle with atmospheric ambient lighting transitions (rosy dawn, radiant noon, golden hour sunset, and moonlit night) and an integrated HUD clock widget (`☀️ 08:30` / `🌙 22:15`).",
+        "Campfire & Warmth Aura: Classic survival centerpiece crafted via the Building Hammer (4 wood, 4 stone) emitting radial illumination, rising ember particles, ambient crackle sound, and a warmth buff boosting stamina regeneration ($1.4\\times$) and lowering the healing threshold from 75% to 35% hunger/thirst.",
+        "Campfire Cooking: Nutritious cooking recipes for Cooked Meat (+45 Hunger, +20 HP) and Roasted Berries (+28 Hunger, +10 HP) accompanied by sizzle sound effects.",
+        "Wildlife & Hunting: Wild rabbits roaming meadows with procedural hopping and fleeing behaviors, dropped as raw meat upon successful hunting.",
+        "Complete Persistence & Multiplayer: Seamless world state replication for time of day, active wildlife, and campfire stations across singleplayer saves and multiplayer sessions."
+      ]
+    },
+    {
+      "version": "0.2.5",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.2.5",
+      "changes": [
+        "Video & Display Settings: Dedicated graphics panel in main and pause menus supporting Windowed, Borderless, and Exclusive Fullscreen, V-Sync, frame rate limits (60, 120, 144, Uncapped), and pixel texture filtering (Nearest / Linear).",
+        "Map Waypoints & Radar: Custom player map markers (Camp, Resource, Landmark, Danger) on the fullscreen world map with right-click or Gamepad (Y), real-time radar HUD minimap pins, and multiplayer synchronization.",
+        "Agricultural Garden Bed: Buildable Garden Bed (`garden_bed`) via the Building Hammer boosting adjacent crop and berry bush regrowth speed by 100% (2x faster).",
+        "Tier 4 Steel Metallurgy: End-game Steel Axe and Steel Pickaxe forged from refined steel bars at the Forge with increased durability and mining power.",
+        "Building Hammer Dismantling: Clean removal and full resource refund for all player-placed structures (walls, floors, fences, garden beds).",
+        "Controller Deadzone Setting: Configurable stick deadzone slider (5% to 50%) in the Controls menu with persistent storage in user://input_settings.json."
+      ]
+    },
+    {
+      "version": "0.2.4",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.2.4",
+      "changes": [
+        "Harvesting & Mining Overhaul: High-impact physical audio modeling for wood chopping, rock mining, tree felling, and rock shattering inspired by ISO-CORE.",
+        "Screen Shake & Hitstop: Visceral camera shake on impacts and object destruction with momentary hitstop for weighted strikes.",
+        "Dynamic Player Animations: Tool swing windup, accelerated forward arc, curved blade slash VFX, and bouncy pickup reach gestures.",
+        "Object Hit Reactions & Cracks: Directional elastic sway for trees, heavy rock compression, bright white impact flashes, and progressive fracture crack overlays as objects take damage.",
+        "Multi-Layered Debris & Floating Loot: Wood chips and falling green canopy leaves for trees, stone fragments and high-speed sparks for mining, and in-world floating badge popups for collected items.",
+        "Audio Refinements: Juicy ASMR collection chimes with randomized pitch variants and soft-clip saturated audio synthesis."
+      ]
+    },
+    {
+      "version": "0.2.3",
+      "date": "2026-10-20",
+      "title": "Wildborn 0.2.3",
+      "changes": [
+        "Building Hammer overhaul: dedicated Building Hammer (`building_hammer`) required for placing structures and dismantling base pieces.",
+        "Dedicated Build Menu UI organized into Workstations and Structures categories with live material cost breakdown and ghost preview.",
+        "Controller navigation overhaul: smooth right-stick scrolling for crafting recipes and build pieces, auto-scroll focus tracking, LB/RB pane switching, and decoupled D-pad menu navigation.",
+        "Crafting progression: stone axe and stone pickaxe require the Workbench; hand crafting reserved for basic survival tools and the Building Hammer."
+      ]
+    },
+    {
+      "version": "0.2.1",
+      "date": "2026-10-19",
+      "title": "Wildborn 0.2.1",
+      "changes": [
+        "Fix: Include steam_appid.txt in Windows installer and game package so Steam multiplayer works out-of-the-box.",
+        "Fix: Ensure test release server readiness in CI verification."
+      ]
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-10-19",
+      "title": "Wildborn 0.2.0",
+      "changes": [
+        "Playable Survival Prototype: Procedurally generated island with forests, meadows, lakes, boulders, and ore nodes (copper, iron, coal).",
+        "Survival Mechanics: Dynamic health, hunger, thirst, and stamina stats with sprinting, harvesting, and regeneration.",
+        "Farming & Foraging: Berry bush harvesting, seed planting, crop growth cycles, and freshwater drinking/flask mechanics.",
+        "Production & Base Building: Workbench, smelting furnace, blacksmith forge, wood walls, floors, fences, and interactive doors.",
+        "Storage & Containers: 16-slot storage chest with quick-transfer, stack splitting, and drop-on-destroy protection.",
+        "Navigation & Exploration: Circular radar minimap with live orientation, and fullscreen 160x160 world map with Fog of War.",
+        "Multiplayer: Dual-mode multiplayer supporting GodotSteam P2P friend lobbies with overlay invites and direct ENet IP/LAN hosting.",
+        "Controls & UI: Full gamepad and mouse/keyboard navigation with automatic input device switching and customizable key hints."
+      ]
+    },
+    {
+      "version": "0.1.0",
+      "date": "2026-10-19",
+      "title": "Wildborn 0.1.0",
+      "changes": [
+        "First test build of the Windows installer and the Wildborn Launcher.",
+        "The game itself is not playable yet; this build only shows a start screen."
+      ]
+    }
+  ]
+}

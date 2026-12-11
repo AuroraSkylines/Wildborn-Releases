@@ -4,7 +4,15 @@ Downloads for **Wildborn**, a cozy 2D pixel-art survival game for Windows (in de
 This repository only holds published builds and update information. The game's source code
 lives in a separate, private repository.
 
-## Install
+## Aurora Launcher (recommended)
+
+Wildborn is installed and updated through the **Aurora Launcher**. It reads `launcher.json` in
+this repository (game files as `game/<version>/*.gz`, each with size and SHA-256) and
+`patch_notes.json`. Files are verified before anything in the install folder is replaced.
+Saves stay in `%APPDATA%\Wildborn`.
+
+## Old installer (until 0.8.0)
+
 
 1. Open [Releases](https://github.com/AuroraSkylines/Wildborn-Releases/releases/latest) and download
    `Wildborn-<version>-Setup.exe`.
